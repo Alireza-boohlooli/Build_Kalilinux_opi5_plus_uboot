@@ -197,14 +197,14 @@ EOF
             network-manager openssh-server sudo locales tzdata \
             xorg xserver-xorg-video-fbdev tightvncserver dbus-x11 \
             wireless-tools wpasupplicant iw aircrack-ng rfkill bluez \
-            htop nano curl wget net-tools pciutils usbutils parted cloud-guest-utils            
-            kali-linux-large kali-linux-default kali-tools-top10 kali-tools-802-11
-            kali-tools-bluetooth kali-tools-crypto-stego kali-system-cli kali-tools-database
-            kali-tools-forensics kali-tools-fuzzing kali-tools-gpu kali-tools-hardware kali-linux-headless
-            kali-tools-information-gathering kali-tools-passwords kali-tools-post-exploitation kali-tools-reporting
-            kali-tools-reverse-engineering kali-tools-rfid kali-tools-sdr kali-tools-sniffing-spoofing kali-tools-social-engineering
-            kali-desktop-core kali-tools-voip kali-tools-vulnerability kali-tools-web kali-tools-windows-resources kali-tools-wireless
-            kali-tools-defense kali-tools-identify kali-tools-protect kali-tools-detect kali-tools-respond kali-tools-recover kali-tools-exploitation
+            htop nano curl wget net-tools pciutils usbutils parted cloud-guest-utils    \      
+            kali-linux-large kali-linux-default kali-tools-top10 kali-tools-802-11    \
+            kali-tools-bluetooth kali-tools-crypto-stego kali-system-cli kali-tools-database    \
+            kali-tools-forensics kali-tools-fuzzing kali-tools-gpu kali-tools-hardware kali-linux-headless     \
+            kali-tools-information-gathering kali-tools-passwords kali-tools-post-exploitation kali-tools-reporting     \
+            kali-tools-reverse-engineering kali-tools-rfid kali-tools-sdr kali-tools-sniffing-spoofing kali-tools-social-engineering    \
+            kali-desktop-core kali-tools-voip kali-tools-vulnerability kali-tools-web kali-tools-windows-resources kali-tools-wireless    \
+            kali-tools-defense kali-tools-identify kali-tools-protect kali-tools-detect kali-tools-respond kali-tools-recover kali-tools-exploitation   \
             exploitdb-bin-sploits exploitdb-papers
        sed -i 's/# en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen
         locale-gen
