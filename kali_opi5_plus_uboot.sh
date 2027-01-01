@@ -224,7 +224,7 @@ Section "Device"
 EndSection
 EOF
 
-    chroot "${ROOTFS_DIR}" /bin/bash -c "
+    chroot "${ROOTFS_DIR}" /bin/bash -ec "
         id -u cloner &>/dev/null || useradd -m -G sudo,video,audio,render,input,netdev,plugdev,dialout -s /bin/bash cloner
         echo 'root:farzad' | chpasswd
         echo 'cloner:farzad' | chpasswd
@@ -290,7 +290,8 @@ cp -f arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-plus.dtb "${MNT_DIR}/boot/d
 mount -t proc /proc "${MNT_DIR}/proc"
 mount --rbind /sys "${MNT_DIR}/sys"
 mount --rbind /dev "${MNT_DIR}/dev"
-chroot "${MNT_DIR}" update-initramfs -c -k "${KVER}"
+chroot "${MNT_DIR}" /usr/sbin/update-initramfs -c -k "${KVER}"
+
 umount -R -l "${MNT_DIR}/proc" "${MNT_DIR}/sys" "${MNT_DIR}/dev" 2>/dev/null || true
 
 mkdir -p "${MNT_DIR}/boot/extlinux"
