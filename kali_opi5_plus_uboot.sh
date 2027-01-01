@@ -189,21 +189,27 @@ EOF
 127.0.1.1   kali-opi5plus
 EOF
 
-    chroot "${ROOTFS_DIR}" /bin/bash -c "
-        export DEBIAN_FRONTEND=noninteractive
-        apt-get update -y
-        apt-get install -y --no-install-recommends \
-            kali-linux-core kali-desktop-gnome gdm3 \
-            network-manager openssh-server sudo locales tzdata \
-            xorg xserver-xorg-video-fbdev tightvncserver dbus-x11 \
-            wireless-tools wpasupplicant iw aircrack-ng rfkill bluez \
-            htop nano curl wget net-tools pciutils usbutils parted cloud-guest-utils    \      
-            kali-linux-large exploitdb-bin-sploits exploitdb-papers initramfs-tools   \
-       sed -i 's/# en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen
-        locale-gen
-        apt-get clean
-    "
+    chroot "${ROOTFS_DIR}" /bin/bash -ec '
+    export DEBIAN_FRONTEND=noninteractive
 
+    apt-get update
+
+    apt-get install -y --no-install-recommends \
+        kali-linux-core kali-desktop-gnome gdm3 \
+        network-manager openssh-server sudo locales tzdata \
+        xorg xserver-xorg-video-fbdev tightvncserver dbus-x11 \
+        wireless-tools wpasupplicant iw aircrack-ng rfkill bluez \
+        htop nano curl wget net-tools pciutils usbutils parted \
+        cloud-guest-utils kali-linux-large \
+        exploitdb-bin-sploits exploitdb-papers \
+        initramfs-tools
+
+    test -x /usr/sbin/update-initramfs
+
+    sed -i "s/# en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/" /etc/locale.gen
+    locale-gen
+    apt-get clean
+'
     cd "${SRC_DIR}/linux-orangepi"
     make ARCH=arm64 INSTALL_MOD_PATH="${ROOTFS_DIR}" modules_install
     mkdir -p "${ROOTFS_DIR}/lib/firmware"
