@@ -198,14 +198,7 @@ EOF
             xorg xserver-xorg-video-fbdev tightvncserver dbus-x11 \
             wireless-tools wpasupplicant iw aircrack-ng rfkill bluez \
             htop nano curl wget net-tools pciutils usbutils parted cloud-guest-utils    \      
-            kali-linux-large kali-linux-default kali-tools-top10 kali-tools-802-11    \
-            kali-tools-bluetooth kali-tools-crypto-stego kali-system-cli kali-tools-database    \
-            kali-tools-forensics kali-tools-fuzzing kali-tools-gpu kali-tools-hardware kali-linux-headless     \
-            kali-tools-information-gathering kali-tools-passwords kali-tools-post-exploitation kali-tools-reporting     \
-            kali-tools-reverse-engineering kali-tools-rfid kali-tools-sdr kali-tools-sniffing-spoofing kali-tools-social-engineering    \
-            kali-desktop-core kali-tools-voip kali-tools-vulnerability kali-tools-web kali-tools-windows-resources kali-tools-wireless    \
-            kali-tools-defense kali-tools-identify kali-tools-protect kali-tools-detect kali-tools-respond kali-tools-recover kali-tools-exploitation   \
-            exploitdb-bin-sploits exploitdb-papers
+            kali-linux-large exploitdb-bin-sploits exploitdb-papers
        sed -i 's/# en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen
         locale-gen
         apt-get clean
@@ -244,16 +237,16 @@ else
     echo "[SKIP] Kali RootFS already built."
 fi
 
-echo "[6/7] Creating 9GB U-Boot Image (p1=EFI 512M, p2=Boot 1G, p3=Root 6.5G, p4=Swap ~1G)..."
+echo "[6/7] Creating 13GB U-Boot Image (p1=EFI 512M, p2=Boot 1G, p3=Root 10.5G, p4=Swap ~1G)..."
 cd "${WORK_DIR}"
 KVER=$(cat "${STATE_DIR}/kernel_version.txt")
 rm -f "${IMG_RAW}"
-truncate -s  9G "${IMG_RAW}"
+truncate -s  13G "${IMG_RAW}"
 
 sgdisk --zap-all "${IMG_RAW}"
 sgdisk -n 1:32768:+512M   -t 1:EF00 -c 1:"EFI"       "${IMG_RAW}"
 sgdisk -n 2:0:+1024M      -t 2:8300 -c 2:"BOOT"      "${IMG_RAW}"
-sgdisk -n 3:0:+6656M      -t 3:8300 -c 3:"KALI_ROOT" "${IMG_RAW}"
+sgdisk -n 3:0:+10752M      -t 3:8300 -c 3:"KALI_ROOT" "${IMG_RAW}"
 sgdisk -n 4:0:0           -t 4:8200 -c 4:"KALI_SWAP" "${IMG_RAW}"
 
 dd if="${WORK_DIR}/idbloader.img" of="${IMG_RAW}" seek=64    conv=notrunc,fsync status=none
