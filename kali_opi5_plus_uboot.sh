@@ -198,7 +198,7 @@ EOF
             xorg xserver-xorg-video-fbdev tightvncserver dbus-x11 \
             wireless-tools wpasupplicant iw aircrack-ng rfkill bluez \
             htop nano curl wget net-tools pciutils usbutils parted cloud-guest-utils    \      
-            kali-linux-large exploitdb-bin-sploits exploitdb-papers
+            kali-linux-large exploitdb-bin-sploits exploitdb-papers initramfs-tools   \
        sed -i 's/# en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen
         locale-gen
         apt-get clean
